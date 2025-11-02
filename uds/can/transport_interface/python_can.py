@@ -654,7 +654,7 @@ class PyCanTransportInterface(AbstractCanTransportInterface):
         can_frame = PythonCanMessage(arbitration_id=packet.can_id,
                                      is_extended_id=CanIdHandler.is_extended_can_id(packet.can_id),
                                      data=packet.raw_frame_data,
-                                     is_fd=CanDlcHandler.is_can_fd_specific_dlc(packet.dlc),
+                                     is_fd=True,
                                      is_rx=False,
                                      is_error_frame=False,
                                      is_remote_frame=False)

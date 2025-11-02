@@ -211,7 +211,7 @@ class CanDlcHandler:
         """
         cls.validate_data_bytes_number(data_bytes_number, False)
         index = bisect_left(a=cls.__DATA_BYTES_NUMBERS, x=data_bytes_number)
-        return cls.__DLC_VALUES[index]
+        return max(8, cls.__DLC_VALUES[index])
 
     @classmethod
     def is_can_fd_specific_dlc(cls, dlc: int) -> bool:
